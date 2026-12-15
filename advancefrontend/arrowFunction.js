@@ -36,4 +36,3 @@ function cFunction( name, age, city)
 
  let myObj= new cFunction("Rajat",20,"pune");
  console.log(myObj);
-
