@@ -73,10 +73,11 @@
             placeholder="Search products..."
         >
 
+        <h1 id="found"></h1>
         <p id="status"></p>
 
         <div class="products" id="products">
-
+       
             <!-- Products will be displayed here -->
 
             <!-- <div class="product">
@@ -84,12 +85,12 @@
 
              <h3>Product Title</h3>
 
-            <p>Product Description</p>
+              <p>Product Description</p>
 
-            <h4>Price: $99</h4>
+               <h4>Price: $99</h4>
 
            <p>Rating: 4.5 ⭐</p>
-         </div> -->
+            </div> -->
 
 
         </div>
@@ -100,14 +101,15 @@
 
 let status= document.getElementById('status');
 let ps=document.getElementById('products');
-
 let products=[];
 let loading= true;
 if(loading)
 {
     status.textContent="Data is loading";
-
 }
+
+let found= document.getElementById('found');
+
 function getproducts()
 {
  let url="https://dummyjson.com/products";
@@ -125,8 +127,8 @@ function getproducts()
     (data)=>{
         console.log(data);
         products=data.products;
-
         loading=false;
+        addProductsInUi(products);
         status.textContent="Data loading is completed";
 
     }
@@ -136,8 +138,6 @@ function getproducts()
         (error)=>{console.log(error);}
     )
 }
-getproducts();
-
 
 function addProductsInUi(products)
 {
@@ -150,18 +150,57 @@ function addProductsInUi(products)
     let price= products[i].price;
     let rating= products[i].rating;
 
-
-
+     
     let el=document.createElement('div');
+    el.setAttribute('class','product');
+    let img= document.createElement('img');
+    // <img src="" alt="Product Image">
+    img.setAttribute('src',imgUrl);
+    img.setAttribute('alt',"Image");
+    el.appendChild(img);
 
+    let h3= document.createElement('h3');
+    h3.textContent=title;
+    el.appendChild(h3);
+
+    let desc = document.createElement('p');
+    desc.textContent=des;
+    el.appendChild(desc);
+
+    let pri = document.createElement('h4');
+    pri.textContent=`Price: $${price}`;
+    el.appendChild(pri);
+
+    let ratting = document.createElement('p');
+    ratting.textContent=`Rating: ${rating} ⭐`;
+    el.appendChild(ratting);
+    ps.appendChild(el);
   }
+}
+getproducts();
 
 
+let inp=document.getElementById("searchInput");
 
+inp.addEventListener('input',function(event)
+{  
+let iv= inp.value;
+let f=true;
+console.log(iv);  
+let len= products.length;
+let productElements=document.getElementsByClassName('product');
+console.log('el len',productElements.length);
+
+
+let filteredP=products.filter((e)=>{
+    return (iv===e.title);
+});
+ps.textContent='';
+addProductsInUi(filteredP); 
 }
 
 
-
+)
 
     </script>
 
